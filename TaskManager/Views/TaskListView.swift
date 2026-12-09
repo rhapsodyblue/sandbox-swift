@@ -37,13 +37,16 @@ struct TaskListView: View {
         .accessibilityIdentifier("tasks")
         .overlay { overlay }
         .navigationTitle("Tasks")
+        // Actions sit in the bottom toolbar, within reach of the thumb.
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .bottomBar) {
                 Button("Settings", systemImage: "gearshape") { isShowingSettings = true }
                     .accessibilityIdentifier("settings")
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarSpacer(.flexible, placement: .bottomBar)
+            ToolbarItem(placement: .bottomBar) {
                 Button("New task", systemImage: "plus") { isCreating = true }
+                    .buttonStyle(.borderedProminent)
             }
         }
         .task {

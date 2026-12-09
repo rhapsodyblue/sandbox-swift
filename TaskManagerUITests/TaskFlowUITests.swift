@@ -21,7 +21,7 @@ final class TaskFlowUITests: XCTestCase {
         XCTAssertFalse(app.buttons["task_status"].exists, "status is only editable after creating")
         app.enter("  Prepare project proposal  ", into: app.textFields["task_title"])
         app.enter("Outline and budget", into: app.descriptionField)
-        createBar.buttons["Create task"].tap()
+        app.buttons["task_submit"].tap()
 
         // The new task's details are shown (title trimmed).
         let detailTitle = app.staticTexts["task_detail_title"]
@@ -38,7 +38,7 @@ final class TaskFlowUITests: XCTestCase {
         app.enter("", into: app.descriptionField, replacing: true)
         app.buttons["task_status"].tap()
         app.buttons["In progress"].firstMatch.tap()
-        editBar.buttons["Save changes"].tap()
+        app.buttons["task_submit"].tap()
 
         XCTAssertTrue(app.staticTexts["Status: In progress"].waitForExistence(timeout: 5))
         XCTAssertEqual(detailTitle.label, "Send project proposal")
@@ -67,17 +67,17 @@ final class TaskFlowUITests: XCTestCase {
         XCTAssertTrue(createBar.waitForExistence(timeout: 5))
 
         // Empty, then blank (trimmed to empty).
-        createBar.buttons["Create task"].tap()
+        app.buttons["task_submit"].tap()
         let titleError = app.staticTexts["task_title_error"]
         XCTAssertTrue(titleError.waitForExistence(timeout: 5))
         XCTAssertEqual(titleError.label, "Title is required")
         app.enter("   ", into: app.textFields["task_title"])
-        createBar.buttons["Create task"].tap()
+        app.buttons["task_submit"].tap()
         XCTAssertEqual(titleError.label, "Title is required")
 
         // Too long.
         app.enter(String(repeating: "a", count: 201), into: app.textFields["task_title"], replacing: true)
-        createBar.buttons["Create task"].tap()
+        app.buttons["task_submit"].tap()
         XCTAssertTrue(
             app.staticTexts["Title must be 200 characters or fewer"].waitForExistence(timeout: 5))
 
